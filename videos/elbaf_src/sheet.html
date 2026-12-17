@@ -1,0 +1,8 @@
+<!doctype html><html><body style="margin:0;background:#888"><canvas id=c></canvas><script type=module>
+import { drawCharacter } from './chars.js';
+const list=JSON.parse(decodeURIComponent(location.hash.slice(1)));
+const c=document.getElementById('c'); c.width=list.length*260; c.height=520; const g=c.getContext('2d');
+g.fillStyle='#8a8f9a'; g.fillRect(0,0,c.width,c.height);
+list.forEach(([n,e,p],i)=>g.drawImage(drawCharacter(n,{expr:e,pose:p||'down',res:1}),i*260,0,260,520));
+window.done=c.toDataURL('image/png');
+</script></body></html>
