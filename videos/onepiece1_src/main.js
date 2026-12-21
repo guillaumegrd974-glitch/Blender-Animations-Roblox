@@ -37,10 +37,11 @@ function drawSubs(t) {
   const space = fs * 0.28;
   const widths = c.words.map(w => g.measureText(w.w).width);
   const total = widths.reduce((a, b) => a + b, 0) + space * (c.words.length - 1);
+  const fit = Math.min(1, W * 0.9 / total);
   let x = W / 2 - total / 2; const y = H * (W > H ? 0.84 : 0.73);
   // pop d'apparition
   const k = Math.min(1, (t - c.s) / 0.12); const sc = 0.85 + 0.15 * k;
-  g.save(); g.translate(W / 2, y); g.scale(sc, sc); g.translate(-W / 2, -y);
+  g.save(); g.translate(W / 2, y); g.scale(sc * fit, sc * fit); g.translate(-W / 2, -y);
   c.words.forEach((w, i) => {
     g.lineWidth = fs * 0.16; g.strokeStyle = '#000'; g.shadowColor = 'rgba(0,0,0,0.6)'; g.shadowBlur = fs * 0.15; g.shadowOffsetY = fs * 0.05;
     g.strokeText(w.w, x, y); g.shadowColor = 'transparent';
@@ -54,12 +55,15 @@ function drawSubs(t) {
 }
 
 let curShot = -1, cam = null;
+const FOVK = +(new URLSearchParams(location.search).get('fovk') || 1.55);
 window.renderAt = (t) => {
   let i = SHOTS.length - 1; while (i > 0 && SHOTS[i].t > t) i--;
   if (i !== curShot) { overlay.lines = 0; overlay.impact = 0; const S = newScene(); cam = SHOTS[i].build(S); curShot = i; }
   const start = SHOTS[i].t, end = i + 1 < SHOTS.length ? SHOTS[i + 1].t : END;
   const lt = t - start;
   camMove(cam, lt, end - start);
+  // format vertical (Short) : on ouvre le champ pour garder les persos dans le cadre
+  if (H > W) { camera.fov = Math.min(100, camera.fov * FOVK); camera.updateProjectionMatrix(); }
   // dynamisme : petit coup de zoom à chaque coupe + caméra à l'épaule
   const kk = Math.min(1, lt / 0.22), kick = (1 - kk) * (1 - kk);
   camera.fov *= 1 + (cam.kick ?? 0.16) * kick; camera.updateProjectionMatrix();

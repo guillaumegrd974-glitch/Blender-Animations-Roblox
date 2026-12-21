@@ -1,5 +1,5 @@
 // Outils de montage partagés (One Piece) : caméras, effets, textes
-import { THREE, charMesh, texPlane, particles, glowSprite, overlay, setBloom, onUpdate, clamp, ease, lerp, M, rng } from './engine.js';
+import { W, H, THREE, charMesh, texPlane, particles, glowSprite, overlay, setBloom, onUpdate, clamp, ease, lerp, M, rng } from './engine.js';
 export { THREE, texPlane, particles, glowSprite, overlay, setBloom, onUpdate, clamp, ease, lerp, M, rng };
 
 export const C = (S, name, o = {}) => { const m = charMesh(S, name, o); if (o.wide) m.scale.x *= o.wide; return m; };
@@ -41,7 +41,8 @@ export function bigText(S, txt, o = {}) {
     g.restore();
   }, { x: o.x || 0, y: o.y ?? 2.4, z: o.z ?? -1, pw: 2048, ph: 512, fog: false });
   m.material.toneMapped = false;
-  if (o.pop !== false) { const t0 = o.t0 || 0; m.visible = false; onUpdate(lt => { m.visible = lt >= t0; const k = clamp((lt - t0) / 0.18, 0, 1); m.scale.setScalar(1.6 - 0.6 * ease(k)); }); }
+  if (H > W) m.scale.x = 0.62; const sx = m.scale.x;
+  if (o.pop !== false) { const t0 = o.t0 || 0; m.visible = false; onUpdate(lt => { m.visible = lt >= t0; const k = clamp((lt - t0) / 0.18, 0, 1); const q = 1.6 - 0.6 * ease(k); m.scale.set(q * sx, q, q); }); }
   return m;
 }
 export function crowd(S, names, n, o = {}) {
