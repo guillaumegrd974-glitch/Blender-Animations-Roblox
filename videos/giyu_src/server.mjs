@@ -1,6 +1,6 @@
 import http from 'http'; import fs from 'fs'; import path from 'path';
 const root = path.dirname(new URL(import.meta.url).pathname);
-const types = { '.js': 'text/javascript', '.mjs': 'text/javascript', '.html': 'text/html', '.woff2': 'font/woff2', '.json': 'application/json', '.png': 'image/png' };
+const types = { '.js': 'text/javascript', '.mjs': 'text/javascript', '.html': 'text/html', '.woff2': 'font/woff2', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg' };
 export function serve(port) {
   return new Promise(r => { const s = http.createServer((q, a) => {
     const p = path.join(root, decodeURIComponent(q.url.split('?')[0]));
