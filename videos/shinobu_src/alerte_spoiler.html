@@ -1,0 +1,23 @@
+<!doctype html><html><body><canvas id=c width=1080 height=1920></canvas><script type=module>
+// Écran « SPOILER » : fond flouté du plan suivant, bandes de chantier, triangle qui clignote sur les bips
+const c = document.getElementById('c'), g = c.getContext('2d'), W = 1080, H = 1920;
+const img = new Image(); img.src = '/fond_alerte.jpg'; await img.decode();
+for (const w of ['800', '900']) { const f = new FontFace('Mont', `url(/font${w}.woff2)`, { weight: w }); await f.load(); document.fonts.add(f); }
+const bg = document.createElement('canvas'); bg.width = W; bg.height = H; { const b = bg.getContext('2d'); b.filter = 'blur(36px) brightness(0.45)'; b.drawImage(img, -80, -140, W + 160, H + 280); b.filter = 'none'; b.fillStyle = 'rgba(120,0,8,0.45)'; b.fillRect(0, 0, W, H); }
+const BIPS = [0.03, 0.33];
+function band(y, dir, t) { g.save(); g.translate(0, y); g.beginPath(); g.rect(0, 0, W, 120); g.clip(); g.fillStyle = '#FFD21E'; g.fillRect(0, 0, W, 120); g.fillStyle = '#141016'; const o = ((t * 160 * dir) % 160 + 160) % 160; for (let x = -320; x < W + 320; x += 160) { g.beginPath(); g.moveTo(x + o, 120); g.lineTo(x + 80 + o, 120); g.lineTo(x + 180 + o, 0); g.lineTo(x + 100 + o, 0); g.fill(); } g.restore(); g.fillStyle = '#141016'; g.fillRect(0, y - 8, W, 8); g.fillRect(0, y + 120, W, 8); }
+function txt(s, y, px, fill, w = 900) { g.font = `${w} ${px}px Mont`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round'; g.lineWidth = px * 0.16; g.strokeStyle = '#000'; g.strokeText(s, W / 2, y); g.fillStyle = fill; g.fillText(s, W / 2, y); }
+window.draw = t => {
+  g.drawImage(bg, 0, 0);
+  let p = 0; for (const b of BIPS) if (t >= b) p = Math.max(p, 1 - (t - b) / 0.26);
+  if (p > 0) { g.fillStyle = `rgba(255,40,40,${0.38 * p})`; g.fillRect(0, 0, W, H); }
+  band(330, 1, t); band(1370, -1, t);
+  const k = 1 + 0.12 * p; g.save(); g.translate(W / 2, 700); g.scale(k, k); g.lineJoin = 'round';
+  g.beginPath(); g.moveTo(0, -170); g.lineTo(190, 150); g.lineTo(-190, 150); g.closePath(); g.lineWidth = 70; g.strokeStyle = '#000'; g.stroke(); g.lineWidth = 44; g.strokeStyle = '#FFD21E'; g.stroke(); g.fillStyle = '#FFD21E'; g.fill();
+  g.fillStyle = '#141016'; g.beginPath(); g.moveTo(-24, -80); g.lineTo(24, -80); g.lineTo(13, 55); g.lineTo(-13, 55); g.fill(); g.beginPath(); g.arc(0, 98, 21, 0, 7); g.fill(); g.restore();
+  const z = t < 0.12 ? 1.35 - 0.35 * t / 0.12 : 1 + 0.05 * p; g.save(); g.translate(W / 2, 1060); g.scale(z, z); g.translate(-W / 2, -1060); txt('SPOILER', 1060, 196, '#FF2A2A'); g.restore();
+  txt('Fin de Demon Slayer', 1235, 68, '#FFFFFF', 800);
+  return c.toDataURL('image/jpeg', 0.92);
+};
+window.ready = true;
+</script></body></html>
