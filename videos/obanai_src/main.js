@@ -1,5 +1,5 @@
 import { renderer, camera, W, H, newScene, renderScene, camMove, overlay } from './engine.js';
-const RED = /^(cinquante|dévorées\.|faute\.|iguro[.,]?|cage[.,]?|rampe|serpent\.|démon[.,]?|bébés|manger[.,]?|ressemble\.|bandages\.|kaburamaru\.|flammes\.|monstre\.|vivant\.|famille\.|hurle|vies\.|mitsuri\.|l’aime\.|rien\.|sale|dévorer|aimé\.)$/i;
+const RED = /^(cinquante|dévorées\.|faute\.|iguro[.,]?|cage[.,]?|rampe|serpent\.|démon[.,]?|bébés|manger[.,]?|ressemble\.|bandages\.|kaburamaru\.|flammes\.|monstre\.|vivant\.|famille\.|hurle|attention|spoile|manga\.|vies\.|mitsuri\.|l’aime\.|rien\.|sale|dévorer|aimé\.)$/i;
 // bandeau « SPOILER MANGA » au début : false pour l'enlever
 const SPOILER = [0.15, 5.5];
 import { SHOTS, END } from './shots.js';

@@ -157,6 +157,9 @@ const PLAN = [
   { c: 'la seule', build(S) { ENV.grave(S); C(S, 'cousine', { x: 0.1, h: 1.55, expr: 'sad', pose: 'hold' }); tintC('150,160,210', 0.4); return near(1.55, 1.05); } },
   { c: "lui a dit", build(S) { ENV.void(S, DK); O(S, 'obanai', { expr: 'sad', res: 4 }); hit(0.03, '255,255,255', 0.5, 0.02); return faceIn(OH, 1.6); } },
   { c: "C'est ta faute", build(S) { ENV.void(S, RD); word(S, 'TA FAUTE', { y: 2.3, z: 0, w: 1.7, fs: 165 }); C(S, 'cousine', { x: 0, z: -0.3, expr: 'angry', pose: 'reach', h: 1.65 }); hit(0.04, REDC, 1, 0.08); lines(0.8, REDC); return near(1.65, 1.25); } },
+  // ===== ALERTE SPOILER (dite par la voix)
+  { c: 'Attention', build(S) { return kanjiShot(S, 'SPOILER', { serif: false, w: 1.95, fs: 200 }); } },
+  { c: 'je spoile', build(S) { ENV.void(S, RD); word(S, 'MANGA', { y: 2.2, z: 0, w: 1.7, fs: 230 }); O(S, 'obanai', { z: -0.3, h: 1.6, expr: 'cold', pose: 'reach' }); hit(0.03, REDC, 0.7, 0.04); return near(1.6, 1.2); } },
   // ===== LA FAMILLE
   { c: 'Chez les Iguro', build(S) { ENV.home(S, { mood: 'night' }); goldPile(S, { z: -1.3, x: 0, s: 1.2 }); crowdF(S, [['iguA', -0.55, 0, 'smile'], ['iguB', 0.55, 0, 'smileClosed']]); fadeIn(0.12); return near(1.7, 1.15); } },
   { c: 'il ne naît', build(S) { ENV.home(S, { mood: 'night' }); crowdF(S, FAM.map(f => [...f, 'smile'])); [['iguB', -0.45, 0.4], ['iguC', 0.45, 0.4]].forEach(([n, x, z]) => C(S, n, { x, z, h: 1.05, expr: 'smile' })); bigText(S, '♀', { ...ctext, color: '#FFB0CC', glow: '#E84A8A', y: 2.35, z: -0.4, w: 1.4, fs: 330 }); return near(1.7, 1.2); } },

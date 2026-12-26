@@ -2,13 +2,15 @@
 
 Durée visée : ~1 min 25 à 1 min 30 une fois la voix accélérée (x1.15). Fil rouge : on lui a dit que tout était sa faute → il se croit trop sale pour aimer Mitsuri.
 
-**Limite de l'histoire** : son passé vient du manga (chapitre 188), il n'est pas encore sorti en animé. On le raconte avec un bandeau « SPOILER MANGA » au début, et on s'arrête avant sa fin. Rien sur le combat final.
+**Limite de l'histoire** : son passé vient du manga (chapitre 188), il n'est pas encore sorti en animé. On le raconte avec un bandeau « SPOILER MANGA » au début, et la voix prévient juste après l'accroche, et on s'arrête avant sa fin. Rien sur le combat final.
 
 **Voix** : « Hugo - Punchy French Creator » (ElevenLabs, modèle v4, stabilité 50, similarité 75).
 
 ## Texte à coller dans ElevenLabs
 
 Cinquante personnes de sa famille sont mortes, dévorées. Et sa cousine, la seule survivante, lui a dit : « C'est ta faute. »
+
+Attention : à partir d'ici, je spoile le manga.
 
 Chez les Iguro, il ne naît que des filles. Obanai est le premier garçon depuis trois cent soixante-dix ans.
 Alors on l'enferme dans une cage. Tout le monde lui sourit. Tout le monde le gave de nourriture. Et la nuit… quelque chose rampe et l'observe.
