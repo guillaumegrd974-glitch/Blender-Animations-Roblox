@@ -1,7 +1,7 @@
 import { renderer, camera, W, H, newScene, renderScene, camMove, overlay } from './engine.js';
 const RED = /^(cinquante|dévorées\.|faute\.|iguro[.,]?|cage[.,]?|rampe|serpent\.|démon[.,]?|bébés|manger[.,]?|ressemble\.|bandages\.|kaburamaru\.|flammes\.|monstre\.|vivant\.|famille\.|hurle|attention|spoile|manga\.|vies\.|mitsuri\.|l’aime\.|rien\.|sale|dévorer|aimé\.)$/i;
 // bandeau « SPOILER MANGA » au début : false pour l'enlever
-const SPOILER = [0.15, 5.5];
+const SPOILER = [0.15, 6.35];
 import { SHOTS, END } from './shots.js';
 
 const out = document.createElement('canvas'); out.width = W; out.height = H;
