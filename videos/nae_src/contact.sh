@@ -1,0 +1,3 @@
+#!/bin/bash
+# planche de contrôle : ./contact.sh sortie.jpg t1 t2 …
+O=$1; shift; D=$(mktemp -d); node preview.mjs $D/p.jpg 270 480 "$@" | grep -v ' ms$'; montage $D/p_*.jpg -tile 8x -geometry 225x400+3+3 $O 2>/dev/null || ffmpeg -loglevel error -y -pattern_type glob -i "$D/p_*.jpg" -vf "scale=225:-1,tile=8x$(( ($# + 7) / 8 ))" -frames:v 1 $O
