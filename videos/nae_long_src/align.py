@@ -2,7 +2,7 @@
 import re,sys,json,subprocess
 script,audio,out=sys.argv[1:4]
 txt=open(script).read().split('## Texte à coller dans ElevenLabs')[1].split('## Plan')[0]
-txt=txt.replace('«','').replace('»','').replace('...','…')
+txt=txt.replace('«','').replace('»','').replace('...','…').replace(' .','.')
 words=txt.split()
 dur=float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',audio]))
 log=subprocess.run(['ffmpeg','-hide_banner','-i',audio,'-af','silencedetect=noise=-38dB:d=0.14','-f','null','-'],capture_output=True,text=True).stderr

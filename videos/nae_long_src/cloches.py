@@ -17,7 +17,7 @@ def cloche(t, f=330, vol=1.0, dur=4.0, loin=0.0):
 A, B = 370, 247  # cloche de Naé (appel), cloche de la mère (réponse)
 for k in K['cards']:
     if k['n'] == 0: cloche(k['t'] + .25, A, .8, 3); cloche(k['t'] + 1.15, B, .8, 3)
-    else: cloche(k['t'] + .25, B if k['n'] == 3 else A, .7, 3)
+    else: cloche(k['t'] + .1, B if k['n'] in (3, 99) else A, .7, 3)
 ch = {c['n'] for c in K['chapters']}
 if 1 in ch: cloche(at(1, 'sonné la mort'), 330, .5, 2.6); cloche(at(1, 'un seul coup') + .36, A, .7, 2.6); cloche(at(1, 'Dehors'), B, .3, 3, .7)
 if 2 in ch:

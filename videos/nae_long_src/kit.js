@@ -3,7 +3,8 @@ import { THREE, charMesh, lyingMesh, texPlane, particles, glowSprite, overlay, s
 import { ENV, fog, creux, creuxFace, bell, sound, lamp } from './envs_nae.js';
 export { THREE, charMesh, lyingMesh, texPlane, particles, glowSprite, overlay, setBloom, onUpdate, clamp, ease, lerp, M, T, box, canvasTex, rng, ENV, fog, creux, creuxFace, bell, sound, lamp };
 export const V = (from, to, look, fov = 42, extra = {}) => ({ from, to, look, fov, ...extra });
-const WIDE = innerWidth && new URLSearchParams(location.search).get('w') > +new URLSearchParams(location.search).get('h'), NZ = WIDE ? 0.88 : 1; // en horizontal, on se rapproche
+export const WIDE = innerWidth && new URLSearchParams(location.search).get('w') > +new URLSearchParams(location.search).get('h'), NZ = WIDE ? 0.88 : 1; // en horizontal, on se rapproche
+export const P = (h, v) => WIDE ? h : v; // valeur horizontale / verticale
 export const near = (h, y = h * 0.55, x = 0) => V([x, y + 0.1, 4.0 * NZ], [x, y + 0.05, 3.4 * NZ], [x, y, 0]);
 export const faceIn = (h, d = 1.5, x = 0) => V([x, h * 0.735, d * 1.4], [x, h * 0.735, d], [x, h * 0.735, 0], 38);
 export const C = (S, n, o = {}) => charMesh(S, n, o);
@@ -24,7 +25,7 @@ export const run = (m, vz, vx = 0, sp = 15) => { const p = m.position.clone(); o
 export const shiver = (m, a = 0.012) => { const x = m.position.x; onUpdate(lt => { m.position.x = x + Math.sin(lt * 70) * a; }); return m; };
 export const kneel = (m, d = 0.4) => { m.position.y = -d; return m; };
 export function txt(S, t, o = {}) {
-  const m = texPlane(S, 'txt' + t + (o.color || '') + (o.fs || 200), o.w || 1.8, (o.w || 1.8) * 0.5, (g, w, h) => { g.font = `900 ${o.fs || 200}px Mont`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.shadowColor = o.glow || '#FF2A1A'; g.shadowBlur = 40; g.lineJoin = 'round'; g.lineWidth = 14; g.strokeStyle = o.stroke || '#2A0000'; g.strokeText(t, w / 2, h / 2 + 10); g.fillStyle = o.color || '#FF3A2A'; g.fillText(t, w / 2, h / 2 + 10); }, { x: o.x || 0, y: o.y ?? 2.2, z: o.z ?? -0.3, pw: 1024, ph: 512, fog: false }); m.material.depthWrite = false; return m;
+  const m = texPlane(S, 'txt' + t + (o.color || '') + (o.fs || 200), o.w || 1.8, (o.w || 1.8) * 0.5, (g, w, h) => { g.font = `900 ${o.fs || 200}px Mont`; if (!WIDE) { const L = 1024 * 1.3 / (o.w || 1.8), q = g.measureText(t).width; if (q > L) g.font = `900 ${Math.floor((o.fs || 200) * L / q)}px Mont`; } g.textAlign = 'center'; g.textBaseline = 'middle'; g.shadowColor = o.glow || '#FF2A1A'; g.shadowBlur = 40; g.lineJoin = 'round'; g.lineWidth = 14; g.strokeStyle = o.stroke || '#2A0000'; g.strokeText(t, w / 2, h / 2 + 10); g.fillStyle = o.color || '#FF3A2A'; g.fillText(t, w / 2, h / 2 + 10); }, { x: o.x || 0, y: o.y ?? 2.2, z: o.z ?? -0.3, pw: 1024, ph: 512, fog: false }); m.material.depthWrite = false; return m;
 }
 export const tealT = { color: '#D4FFF8', glow: '#1AA8A0', stroke: '#02181A' }, goldT = { color: '#FFE28A', glow: '#E88A1A', stroke: '#3A1E00' };
 // gros plan d'œil
@@ -41,7 +42,7 @@ export const vils = (S, L, o = {}) => L.map(([n, x, z, e], i) => C(S, n, { h: 1.
 const INK = '#141016';
 // ----- ardoise : texte à la craie ; o.wipe = instant où la manche efface
 export function slate(S, rows, o = {}) {
-  const w = o.w || 1.7, h = w * 0.62, k = 'slate' + rows.join('|');
+  const w = WIDE ? o.w || 1.7 : Math.min(o.w || 1.7, 1.5), h = w * 0.62, k = 'slate' + rows.join('|');
   const mk = (key, txtOn) => texPlane(S, key, w, h, (g, W2, H2) => {
     g.lineJoin = 'round'; g.fillStyle = '#8A6240'; g.beginPath(); g.roundRect(10, 10, W2 - 20, H2 - 20, 34); g.fill(); g.lineWidth = 12; g.strokeStyle = INK; g.stroke();
     g.fillStyle = '#26333A'; g.beginPath(); g.roundRect(58, 56, W2 - 116, H2 - 112, 14); g.fill(); g.lineWidth = 8; g.stroke();
