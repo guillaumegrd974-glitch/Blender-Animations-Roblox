@@ -1,5 +1,5 @@
 import { renderer, camera, W, H, newScene, renderScene, camMove, overlay } from './engine.js';
-const RED = /^(mensonge\.|abandonné|mort|corps\.|marteau,|effacé|impossible\.|disparu\.|mère\.|dix\.|vingt\.|cinquante|tremble|cauchemar\.|cours\.|tombe\.|silence|gorge\.|voix\.|voix|répond\.|répond|centaines|effacés\.|reconnaît|pas\.|dévorent|attrapent,|orsan|meurt\.|jamais\.|creux\.|yeux\.|bruit,|dévorent\.|silence\.|taire\.|cloche[.,]?|disparu|traîtresse\.|rentré\.|dizaines|crie|revoir\.|frère…|cent|trahi|enfant,?|elle\.|sonne[.,]?|foncent|vivant\.|sauvé\.|rien\.|autre|mère\.|suite)$/i;
+const RED = /^(mensonge\.|abandonné|mort|corps\.|marteau,|effacé|impossible\.|disparu\.|mère\.|dix\.|vingt\.|cinquante|tremble|cauchemar\.|cours\.|tombe\.|silence|gorge\.|voix\.|voix|répond\.|répond|centaines|effacés\.|reconnaît|pas\.|dévorent|attrapent,|orsan|meurt\.|jamais\.|creux\.|yeux\.|bruit,|dévorent\.|silence\.|taire\.|cloche[.,]?|disparu|traîtresse\.|rentré\.|dizaines|crie|revoir\.|frère…|cent|trahi|enfant,?|elle\.|sonne[.,]?|foncent|vivant\.|sauvé\.|rien\.|autre|mère\.|suite|quarante|maro|lise|bastien|anouk|solenne|tiam|noms?\.|oublier\.|monstres\.|coups?|dehors\.|deux\.|ouvert\.|merci\.|grandi\.|rentrer\.|tues\.|non\.|tuer\.|couteau\.|l’inverse\.|peur\.|frère|éloigne\.|vide,|troisième|nom)$/i;
 import { SHOTS, END } from './shots.js';
 
 const out = document.createElement('canvas'); out.width = W; out.height = H;
@@ -52,6 +52,13 @@ function drawSubs(t) {
   g.restore();
 }
 
+let INTRO = null; // Shorts : phrase de contexte en haut de l'écran au début
+function drawIntro(t) {
+  if (!INTRO || t > 4.2) return; const fs = Math.round(W * 0.05); g.save(); g.globalAlpha = Math.min(1, t / 0.15, (4.2 - t) / 0.3); g.font = `800 ${fs}px Mont`; g.textAlign = 'center'; g.textBaseline = 'middle';
+  const w = Math.max(...INTRO.map(x => g.measureText(x).width)) + fs * 1.4, h = fs * 1.35 * INTRO.length + fs * 0.9, y0 = H * 0.13; g.fillStyle = 'rgba(4,14,18,0.82)'; g.strokeStyle = '#FFD21E'; g.lineWidth = fs * 0.08; g.beginPath(); g.roundRect(W / 2 - w / 2, y0, w, h, fs * 0.5); g.fill(); g.stroke();
+  g.fillStyle = '#FFFFFF'; INTRO.forEach((x, i) => g.fillText(x, W / 2, y0 + fs * 0.45 + fs * 1.35 * (i + 0.5))); g.restore();
+}
+
 let curShot = -1, cam = null;
 window.renderAt = (t) => {
   let i = SHOTS.length - 1; while (i > 0 && SHOTS[i].t > t) i--;
@@ -84,13 +91,13 @@ window.renderAt = (t) => {
   }
   if (overlay.impact > 0) { g.globalCompositeOperation = 'difference'; g.fillStyle = '#FFFFFF'; g.fillRect(0, 0, W, H); g.globalCompositeOperation = 'source-over'; }
   if (overlay.flash > 0) { g.fillStyle = `rgba(${overlay.flashColor},${overlay.flash})`; g.fillRect(0, 0, W, H); }
-  drawSubs(t);
+  drawSubs(t); drawIntro(t);
   if (overlay.fade > 0) { g.fillStyle = `rgba(0,0,0,${overlay.fade})`; g.fillRect(0, 0, W, H); }
   return out.toDataURL('image/jpeg', 0.92);
 };
 window.shotTimes = SHOTS.map(s => s.t); window.END = END;
 (async () => {
   for (const [w, u] of [['800', '/font800.woff2'], ['900', '/font900.woff2']]) { const f = new FontFace('Mont', `url(${u})`, { weight: w }); await f.load(); document.fonts.add(f); }
-  words = await (await fetch('/words.json')).json(); chunks = buildChunks(words);
+  words = await (await fetch('/words.json')).json(); chunks = buildChunks(words); INTRO = (await (await fetch('/cards.json')).json()).intro || null;
   window.chunks = chunks; window.ready = true;
 })();

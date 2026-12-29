@@ -274,6 +274,16 @@ export const CHARS = {
   mereOld: { skin: '#E2BC98', hair: '#A8C4C8', hairDark: '#58C0BE', hairStyle: 'ume', eye: '#F0982A', lashes: true, outfit: 'mereO', barefoot: true, scarf: '#A83034', scar: true },
   mereEff: { skin: '#DDBFA2', hair: '#A8C4C8', hairDark: '#58C0BE', hairStyle: 'ume', eye: '#F0982A', lashes: true, outfit: 'mereO', barefoot: true, scarf: '#A83034', scar: true, faded: true },
   orsan: { skin: '#D8B08A', hair: '#E4E0D6', hairDark: '#B4AEA2', hairStyle: 'light', eye: '#5A7A8A', old: true, beard: true, outfit: 'orsanO', barefoot: true },
+  pecheur: { skin: '#C8AE94', hair: '#C8C4BC', hairDark: '#9A968E', hairStyle: 'short', eye: '#3A3A44', old: true, outfit: 'vilCO', barefoot: true, faded: 2 },
+  mereVide: { skin: '#D6C4B4', hair: '#C4D2D4', hairDark: '#8AB0B0', hairStyle: 'ume', eye: '#F0982A', outfit: 'mereO', barefoot: true, scarf: '#A83034', faded: 2 },
+  orsanJ: { skin: '#E2B890', hair: '#3E3450', hairDark: '#6A5C84', hairStyle: 'light', eye: '#5A7A8A', outfit: 'orsanO', barefoot: true },
+  tiam: { skin: '#E2B890', hair: '#3E3450', hairDark: '#6A5C84', hairStyle: 'messy', eye: '#5A7A8A', bigEyes: true, outfit: 'tiamO', barefoot: true, scarf: '#E0B040' },
+  vilAo: { skin: '#E6C6A2', hair: '#4A3A30', hairDark: '#6A5444', hairStyle: 'short', eye: '#4A3A2A', outfit: 'vilAO', barefoot: true },
+  vilCo: { skin: '#D2A67E', hair: '#C8C4BC', hairDark: '#9A968E', hairStyle: 'short', eye: '#3A3A44', old: true, outfit: 'vilCO', barefoot: true },
+  maro: { skin: '#C89468', hair: '#8A3E22', hairDark: '#B8623A', hairStyle: 'short', eye: '#3A6A4A', beard: true, outfit: 'maroO', barefoot: true },
+  lise: { skin: '#F2D8BE', hair: '#D8963E', hairDark: '#A86A22', hairStyle: 'bun', eye: '#4A7AA0', lashes: true, outfit: 'liseO', barefoot: true },
+  bastien: { skin: '#E8C49C', hair: '#6A4A2A', hairDark: '#8E6A42', hairStyle: 'light', eye: '#4A3A2A', outfit: 'bastO', barefoot: true },
+  anouk: { skin: '#A8744E', hair: '#2A1C1A', hairDark: '#5A3A32', hairStyle: 'casca', eye: '#6A3A1A', lashes: true, bigEyes: true, outfit: 'anoukO', barefoot: true },
   vilA: { skin: '#E6C6A2', hair: '#4A3A30', hairDark: '#6A5444', hairStyle: 'short', eye: '#4A3A2A', outfit: 'vilAO', barefoot: true, cloth: '#B8A888', hood: '#6A6258' },
   vilB: { skin: '#EED2B4', hair: '#7A5638', hairDark: '#5A3C24', hairStyle: 'bun', eye: '#4A5A4A', lashes: true, outfit: 'vilBO', barefoot: true, cloth: '#C8B49A' },
   vilC: { skin: '#D2A67E', hair: '#C8C4BC', hairDark: '#9A968E', hairStyle: 'short', eye: '#3A3A44', old: true, outfit: 'vilCO', barefoot: true, cloth: '#8E9A90', hood: '#4E5A56' },
@@ -739,6 +749,7 @@ function eyes(ctx, c, expr) {
     }
     ctx.restore(); return;
   }
+  if (c.faded === 2) { for (const [ex, ey] of [L, R]) { ctx.beginPath(); ctx.ellipse(ex, ey, 36, 24, 0, 0, 7); ctx.fillStyle = 'rgba(60,66,64,0.45)'; ctx.fill(); } ctx.restore(); return; }
   if (c.faded && !closed) { // yeux presque effacés par la brume
     for (const [ex, ey] of [L, R]) { ctx.beginPath(); ctx.ellipse(ex, ey, 32, 22, 0, 0, 7); ctx.fillStyle = '#E6E8E2'; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(60,60,64,0.55)'; ctx.stroke(); ctx.beginPath(); ctx.arc(ex, ey, 13, 0, 7); ctx.fillStyle = 'rgba(240,152,42,0.22)'; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(120,110,100,0.35)'; ctx.stroke(); }
     ctx.restore(); return;
@@ -1195,6 +1206,11 @@ function outfitColors(o) {
     iloO: { top: '#E09A3A', trim: '#A8641C', pants: '#5A4A3E', belt: '#6A3A20', sleeves: 'long' },
     mereO: { top: '#8A3A4A', trim: '#C8A050', pants: '#7A3040', belt: '#C8A050', sleeves: 'long', dress: true, cape: '#27485A' },
     orsanO: { top: '#4A4458', trim: '#B8A070', pants: '#3E384A', belt: '#B8A070', sleeves: 'long', dress: true, cape: '#2E2A3A' },
+    tiamO: { top: '#4E7A8A', trim: '#C8B070', pants: '#3E3A4A', belt: '#6A4A2A', sleeves: 'long' },
+    maroO: { top: '#4A6A5A', trim: '#2E463A', pants: '#4A4238', belt: '#2E261E', sleeves: 'long' },
+    liseO: { top: '#C86A6A', trim: '#8A3E44', pants: '#B85E60', belt: '#F0D8A0', sleeves: 'long', dress: true },
+    bastO: { top: '#C89A4A', trim: '#8A6426', pants: '#4E4438', belt: '#3A2E22', sleeves: 'long' },
+    anoukO: { top: '#7A5AA0', trim: '#C8A0E0', pants: '#6E5092', belt: '#E8C860', sleeves: 'long', dress: true },
     vilAO: { top: '#8A8070', trim: '#5E564A', pants: '#4E483E', belt: '#3A322A', sleeves: 'long' },
     vilBO: { top: '#7E8E7A', trim: '#56645A', pants: '#70806C', belt: '#4A3A2A', sleeves: 'long', dress: true },
     vilCO: { top: '#6A7274', trim: '#444C4E', pants: '#5A6264', belt: '#3A322A', sleeves: 'long', dress: true },

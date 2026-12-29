@@ -30,6 +30,28 @@ if 3 in ch:
     for p in ('Un coup', 'Puis deux', 'Puis trois'): cloche(at(3, p) - .04, B, .7, 4.5, .15)
     t = at(3, 'Et au bout'); [cloche(t + k * 1.6, B, .22, 3.5, .4) for k in range(5)]
     t = at(3, 'Et elle continue'); [cloche(t + k * .8, B, .4 - k * .08, 3.5, .3) for k in range(3)]
+def porte(t, vol=1.0): # coup sourd contre le bois
+    n = int(.6 * SR); x = np.arange(n) / SR; s = (np.sin(2 * np.pi * (70 + 60 * np.exp(-x * 40)) * x) * np.exp(-x * 14) + .5 * np.sin(2 * np.pi * 185 * x) * np.exp(-x * 32) + .25 * np.random.RandomState(1).randn(n) * np.exp(-x * 90))
+    i = int(max(0, t) * SR); out[i:i + n] += vol * .55 * s
+if 4 in ch:
+    cloche(at(4, 'Et ces deux cloches'), A, .4, 2.6); cloche(at(4, 'Et ces deux cloches') + .5, B, .4, 2.6)
+    cloche(at(4, 'Une pour appeler'), A, .55, 3); cloche(at(4, 'Une pour répondre'), B, .55, 3)
+    cloche(at(4, 'est revenu au son'), A, .4, 2.6); cloche(at(4, 'Au matin'), B, .16, 3, .8)
+if 5 in ch:
+    cloche(at(5, 'Ils suivent les'), B, .3, 3, .4); t = at(5, 'et elle a sonné'); [cloche(t + k * .5, B, .5, 2.4) for k in range(3)]
+    t = at(5, 'on a frappé'); u = at(5, 'Trois coups'); v = at(5, 'Trois coups. Tout'); porte(u - .02, .8); porte(at(5, 'coups. Tout'), .8); porte(at(5, 'doucement'), .7)
+    for p in ('Depuis, chaque nuit', 'Chaque nuit, elle les', 'Et chaque nuit, les vieux'): cloche(at(5, p), B, .32, 3, .4)
+if 6 in ch: cloche(at(6, 'Au même moment'), B, .3, 3, .3); cloche(at(6, "Elle n'a pas oublié"), B, .45, 3, .1); cloche(at(6, 'Elle retourne la'), A, .15, 2, .3)
+if 7 in ch:
+    t = at(7, 'Et la cloche de sa'); [cloche(t + k * .55, B, .4 - k * .12, 2.4, .2) for k in range(3)]
+    t = at(7, 'Il pense aux'); [porte(t + .1 + k * .4, .7) for k in range(3)]; cloche(at(7, 'lâche sa cloche') + .5, B, .5, 2.4)
+if 8 in ch:
+    cloche(at(8, 'Alors chaque soir') + .3, A, .5, 3); cloche(at(8, 'Et Naé lui répond'), B, .45, 3)
+    cloche(at(8, 'Une cloche pour appeler'), A, .5, 3); cloche(at(8, 'Une cloche pour répondre'), B, .5, 3)
+    cloche(at(8, 'Solenne a sonné'), A, .6, 3); cloche(at(8, 'Naé a répondu'), B, .6, 3)
+    t = at(8, 'une troisième cloche'); cloche(t, 165, .75, 5, .35); cloche(t + 1.7, 165, .5, 5, .5)
+    for k in K['cards']:
+        if k['n'] == 99: cloche(k['t'] + 1.0, 165, .5, 4, .4)
 out = np.clip(out[:int(D * SR)], -1, 1)
 w = wave.open(sys.argv[1], 'wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((out * 32767).astype('<i2').tobytes()); w.close()
 print(f"{at(3, 'Et le silence'):.2f} {at(3, 'une autre cloche'):.2f}" if 3 in ch else '-2 -1')

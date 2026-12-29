@@ -1,7 +1,8 @@
 // Naé, les deux cloches : assemble les plans des chapitres. Chaque plan est accroché à des mots (words.json), un carton à cards.json.
 import { WIDE, THREE, ENV, bell, sound, glowSprite, overlay, onUpdate, clamp, fog, V, PAL, texPlane, fadeIn, bellIn, mossy } from './kit.js';
 import CH1 from './ch1.js'; import CH2 from './ch2.js'; import CH3 from './ch3.js';
-const PLANS = { 1: CH1, 2: CH2, 3: CH3 };
+import CH4 from './ch4.js'; import CH5 from './ch5.js'; import CH6 from './ch6.js'; import CH7 from './ch7.js'; import CH8 from './ch8.js';
+const PLANS = { 1: CH1, 2: CH2, 3: CH3, 4: CH4, 5: CH5, 6: CH6, 7: CH7, 8: CH8 };
 const get = async u => (await fetch(u)).json(), W = await get('/words.json'), K = await get('/cards.json');
 const norm = s => s.toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g, '');
 const big = (S, key, t, fs, y, w, c = '#FFE9B8') => { const m = texPlane(S, key, w, w * 0.25, (g, a, b) => { g.font = `900 ${fs}px Mont`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.shadowColor = '#E88A1A'; g.shadowBlur = 50; g.lineJoin = 'round'; g.lineWidth = 18; g.strokeStyle = '#1A0E04'; g.strokeText(t, a / 2, b / 2); g.fillStyle = c; g.fillText(t, a / 2, b / 2); }, { y, z: 0.9, pw: 2048, ph: 512, fog: false }); m.material.depthWrite = m.material.depthTest = false; return m; };

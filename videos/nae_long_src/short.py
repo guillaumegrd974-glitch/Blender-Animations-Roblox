@@ -12,5 +12,6 @@ v=f'{O}/v.wav'; subprocess.run(['ffmpeg','-loglevel','error','-y','-i',mp3,'-af'
 subprocess.run([sys.executable,'align.py',f'audio_txt/ch{n}.md',v,f'{O}/w.json'],check=True,stdout=subprocess.DEVNULL)
 w=[{**x,'c':n} for x in json.load(open(f'{O}/w.json'))]; t=w[-1]['e']+.35; end=round(t+SUITE,2)
 json.dump(w,open(f'{O}/words.json','w'),ensure_ascii=False)
-json.dump({'cards':[{'t':t,'n':99,'name':'suite'}],'chapters':[{'n':n,'t':0,'voice':0,'end':end}],'end':end},open(f'{O}/cards.json','w'))
+INTRO={3:['Naé est sortie dans la brume','avec une cloche, pour sauver','son petit frère.'],4:['Dans ce village, le moindre bruit','est interdit. Voici pourquoi.'],5:['Ici, le moindre bruit attire','des monstres. Et ce soir,','une fille est restée dehors.'],6:['Naé vient de retrouver sa mère,','disparue depuis 7 ans.','Elle ne la reconnaît pas.'],7:['Crier leur nom','rend les monstres humains.']}
+json.dump({'intro':INTRO.get(n),'cards':[{'t':t,'n':99,'name':'suite'}],'chapters':[{'n':n,'t':0,'voice':0,'end':end}],'end':end},open(f'{O}/cards.json','w'))
 os.rename(v,f'{O}/voix.wav'); print('fin',end,'images',int(end*30))

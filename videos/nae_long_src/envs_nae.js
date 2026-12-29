@@ -137,6 +137,12 @@ Object.assign(ENV, {
     for (const s of [-1, 1]) lamp(S, { x: s * 1.72, y: 3.1, z: -2.6, s: 0.4, li: 4 });
     glowSprite(S, m.br, 7, 0, 1.6, -7, 0.55); fog(S, { color: m.br, op: 0.3, z0: -3.4, d: 5, n: 12 }); return S;
   },
+  rempart(S, o = {}) { // en haut du mur : vu d'en face, ou de dos (o.dos) avec la brume devant
+    const m = base(S, o.mood || 'nuit', 6, 22, '#3E5048');
+    if (o.dos) { palisade(S, -0.6, 22, 0, 1.0); fog(S, { color: m.br, op: 0.4, n: 24, s: 7, w: 24, y: -0.2, h: 2, z0: -2, d: 14 }); box(S, 22, 0.14, 2.4, wood('#6A4E38', '#36241A', [10, 1]), 0, -0.07, 0.6); }
+    else { palisade(S, 0.25, 22, 0, 0.4); box(S, 22, 0.14, 2.4, wood('#6A4E38', '#36241A', [10, 1]), 0, -0.07, -1); glowSprite(S, '#FFB050', 6, 0, 1.6, -3, 0.35); for (const x of [-2.4, 2.4]) lamp(S, { x, y: 1.5, z: -0.6, s: 0.32, li: 5 }); fog(S, { color: m.br, op: 0.2, z0: -3, d: 6 }); }
+    return S;
+  },
   hutte(S, o = {}) { // intérieur
     setCharTint('#F2D4B0'); lights(S, { hemi: ['#FFD0A0', '#3A2A24', 1.9], sun: null, fog: ['#1E1410', 7, 20] }); ground(S, wood('#7E5E44', '#3E2A1E', [6, 8]), 30); plane(S, 9, 5, wood('#8E6C4C', '#4A3222', [3, 2]), 0, 2.5, -2.2); for (const s of [-1, 1]) plane(S, 7, 5, wood('#7A5A40', '#3E2A1C', [2, 2]), s * 2.3, 2.5, 0, 0, -s * Math.PI / 2);
     plane(S, 0.9, 0.9, M.emis('#5A9AA4', 0.9), 0.9, 2.0, -2.15); box(S, 0.06, 0.9, 0.05, M.lam('#2A1C12'), 0.9, 2.0, -2.12); box(S, 0.9, 0.06, 0.05, M.lam('#2A1C12'), 0.9, 2.0, -2.12);

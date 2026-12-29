@@ -21,6 +21,7 @@ for n in range(1,9):
     for x in w:
         o=start+(TITLE if cut and x['s']>=cut else 0); words.append({'w':x['w'],'s':round(x['s']+o,2),'e':round(x['e']+o,2),'c':n})
     sil(TAIL); chapters.append({'n':n,'t':cards[-1]['t'] if n>1 else 0,'voice':start,'end':T()})
+if chapters[-1]['n']==8: cards.append({'t':T()-.5,'n':99,'name':'suite'}); sil(2.6) # carton de fin
 json.dump(words,open('words.json','w'),ensure_ascii=False); json.dump({'cards':cards,'chapters':chapters,'end':T()},open('cards.json','w'),ensure_ascii=False)
 subprocess.run(['ffmpeg','-loglevel','error','-y','-f','s16le','-ar',str(sr),'-ac','1','-i','-',f'{O}/voix.wav'],input=bytes(pcm),check=True)
 print(json.dumps({'cards':cards,'chapters':chapters}),'fin',T())

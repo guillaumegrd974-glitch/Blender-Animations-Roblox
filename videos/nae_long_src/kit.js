@@ -25,7 +25,7 @@ export const run = (m, vz, vx = 0, sp = 15) => { const p = m.position.clone(); o
 export const shiver = (m, a = 0.012) => { const x = m.position.x; onUpdate(lt => { m.position.x = x + Math.sin(lt * 70) * a; }); return m; };
 export const kneel = (m, d = 0.4) => { m.position.y = -d; return m; };
 export function txt(S, t, o = {}) {
-  const m = texPlane(S, 'txt' + t + (o.color || '') + (o.fs || 200), o.w || 1.8, (o.w || 1.8) * 0.5, (g, w, h) => { g.font = `900 ${o.fs || 200}px Mont`; if (!WIDE) { const L = 1024 * 1.3 / (o.w || 1.8), q = g.measureText(t).width; if (q > L) g.font = `900 ${Math.floor((o.fs || 200) * L / q)}px Mont`; } g.textAlign = 'center'; g.textBaseline = 'middle'; g.shadowColor = o.glow || '#FF2A1A'; g.shadowBlur = 40; g.lineJoin = 'round'; g.lineWidth = 14; g.strokeStyle = o.stroke || '#2A0000'; g.strokeText(t, w / 2, h / 2 + 10); g.fillStyle = o.color || '#FF3A2A'; g.fillText(t, w / 2, h / 2 + 10); }, { x: o.x || 0, y: o.y ?? 2.2, z: o.z ?? -0.3, pw: 1024, ph: 512, fog: false }); m.material.depthWrite = false; return m;
+  const m = texPlane(S, 'txt' + t + (o.color || '') + (o.fs || 200), o.w || 1.8, (o.w || 1.8) * 0.5, (g, w, h) => { g.font = `900 ${o.fs || 200}px Mont`; { const L = WIDE ? 960 : Math.min(960, 1024 * 1.3 / (o.w || 1.8)), q = g.measureText(t).width; if (q > L) g.font = `900 ${Math.floor((o.fs || 200) * L / q)}px Mont`; } g.textAlign = 'center'; g.textBaseline = 'middle'; g.shadowColor = o.glow || '#FF2A1A'; g.shadowBlur = 40; g.lineJoin = 'round'; g.lineWidth = 14; g.strokeStyle = o.stroke || '#2A0000'; g.strokeText(t, w / 2, h / 2 + 10); g.fillStyle = o.color || '#FF3A2A'; g.fillText(t, w / 2, h / 2 + 10); }, { x: o.x || 0, y: o.y ?? 2.2, z: o.z ?? -0.3, pw: 1024, ph: 512, fog: false }); m.material.depthWrite = false; return m;
 }
 export const tealT = { color: '#D4FFF8', glow: '#1AA8A0', stroke: '#02181A' }, goldT = { color: '#FFE28A', glow: '#E88A1A', stroke: '#3A1E00' };
 // gros plan d'œil
@@ -80,3 +80,29 @@ export const mossy = { moss: true, color: '#9A7A3A' };
 // foule de Creux sur plusieurs rangs, plus large que RINGC (écran horizontal)
 export const crowd = (S, o = {}) => { const r = rng(o.seed || 9), L = []; for (let row = 0; row < (o.rows || 4); row++) for (let i = 0; i < (o.per || 6); i++) { const n = o.per || 6, x = (i - (n - 1) / 2) * (o.dx || 1.25) + (r() - 0.5) * 0.5 + (row % 2) * 0.5, z = (o.z ?? -1.5) - row * 1.5 - r() * 0.6; if (Math.abs(x) < (o.gap || 0)) continue; L.push(creux(S, { x, z, h: 2.4 + r() * 0.6, kind: o.kind || 'idle', flip: r() > 0.5, tint: o.tint, sway: o.sway ?? 0.05, open: o.open })); } return L; };
 export const PAL = { DK, RD, GOLD, TEAL, HOT }; export { W2 as BL };
+
+// un Creux redevient quelqu'un (ou l'inverse avec o.rev) à l'instant t0
+export function morph(S, name, t0, o = {}) {
+  const h = o.h || 1.7, c = creux(S, { x: o.x || 0, z: o.z || 0, h: h * 1.35, kind: o.kind, sway: 0.02, flip: o.flip }), p = C(S, name, { x: o.x || 0, z: (o.z || 0) + 0.01, h, expr: o.expr || 'shock', blink: false, pose: o.pose });
+  if (o.rev) { showAt(p, 0, t0); showAt(c, t0); } else { showAt(c, 0, t0); showAt(p, t0); }
+  const g = glowSprite(S, o.rev ? '#7FE0E0' : '#FFD890', h * 2.6, o.x || 0, h * 0.6, (o.z || 0) + 0.15, 0); onUpdate(lt => { g.material.opacity = Math.max(0, 1 - Math.abs(lt - t0) / 0.3); }); return [c, p];
+}
+// intérieur de la cloche : les 41 noms gravés au couteau
+const NOMS = 'MARO LISE BASTIEN ANOUK JORIS ELVA TOMAS NOÉ SANA PIERRE IRIS GASPARD LOU MILO ADÈLE HUGO RENÉ ZOÉ ANTON MAYA CLÉO ÉMILE ROSE SACHA INÈS PAUL LÉNA VICTOR JADE OSCAR NINA FÉLIX ALMA SIMON ÉLISE YVAN MARTHE COLIN FLORE GABIN TIAM'.split(' ');
+export function names(S, o = {}) {
+  const w = o.w || 3.6; return texPlane(S, 'noms41', w, w * 0.75, (g, W, H) => {
+    const gr = g.createRadialGradient(W / 2, H * 0.45, 60, W / 2, H / 2, W * 0.62); gr.addColorStop(0, '#C88A36'); gr.addColorStop(0.55, '#7A4A16'); gr.addColorStop(1, '#1E1006'); g.fillStyle = gr; g.fillRect(0, 0, W, H);
+    const r = rng(12); g.strokeStyle = 'rgba(255,220,150,0.10)'; g.lineWidth = 4; for (let i = 0; i < 60; i++) { g.beginPath(); g.moveTo(r() * W, r() * H); g.lineTo(r() * W, r() * H); g.stroke(); }
+    g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = '800 74px Mont'; const rows = [5, 5, 5, 6, 5, 5, 5, 5]; let k = 0; rows.forEach((n, j) => { for (let i = 0; i < n; i++) { const x = W / 2 + (i - (n - 1) / 2) * (W * 0.88 / Math.max(n, 5.4)), y = H * (0.12 + j * 0.108); g.save(); g.translate(x, y); g.rotate((r() - 0.5) * 0.09); const t = NOMS[k++]; g.fillStyle = 'rgba(255,225,160,0.55)'; g.fillText(t, 3, 4); g.fillStyle = '#2A1404'; g.fillText(t, 0, 0); g.restore(); } });
+  }, { x: o.x || 0, y: o.y ?? 1.5, z: o.z || 0, pw: 2048, ph: 1536, fog: false });
+}
+// cris : cercles qui partent d'une bouche
+export const cri = (S, x, y, o = {}) => sound(S, x, y, o.z ?? 0.3, { R: 3, every: 0.18, nd: 1, op: 0.55, ...o });
+
+// ----- raccourcis des chapitres 4 à 8
+export const HB = (S, n, o = {}) => [C(S, n, { h: 1.7, pose: 'hold', ...o }), bell(S, { x: o.x || 0, y: (o.y || 0) + 0.56 * (o.h || 1.7), z: (o.z || 0) + 0.24, s: 0.56, swing: o.sw || 0, sp: 5, ...(o.b || {}) })]; // quelqu'un qui tient une cloche
+export const PP = (S, L, o = {}) => L.map(([n, x, z, e, p], i) => C(S, n, { h: 1.68, x, z, expr: e || 'neutral', pose: p, seed: i + 1, ...o }));
+export const hop = (m, i = 0, a = 0.09, sp = 7) => { const y = m.position.y; onUpdate(lt => { m.position.y = y + Math.abs(Math.sin(lt * sp + i * 1.3)) * a; m.rotation.z = Math.sin(lt * sp + i) * 0.04; }); return m; };
+export const big3 = (S, t, o = {}) => txt(S, t, { y: 1.65, z: 0, w: 2.9, fs: 230, color: '#FFFFFF', glow: '#3A0004', ...o });
+// voix qui s'échappe d'une bouche
+export const souffle = (S, x, y, dx = 1.4) => { for (let i = 0; i < 7; i++) { const g = glowSprite(S, '#FFE0A0', 0.3, x, y, 0.3, 0.9); onUpdate(lt => { const k = ((lt * 0.8 + i / 7) % 1); g.position.set(x + k * dx, y + Math.sin(k * 6 + i) * 0.08 + k * 0.3, 0.3); g.material.opacity = (1 - k) * 0.9; }); } };
