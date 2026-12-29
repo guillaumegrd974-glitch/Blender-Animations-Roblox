@@ -31,7 +31,7 @@ export default [
   ['là où personne', S => { ENV.void(S, DK); names(S, { w: 3.6 }); tint('60,50,40', 0.55); return V([0, 1.5, 3.8], [0, 1.5, 3.2], [0, 1.5, 0], 42); }, 1.75],
   // ----- Maro
   ['Naé lit le premier', S => { ENV.dehors(S, { fog: 0.18 }); hN(S, { expr: 'determined' }); return near(1.65, 1.15); }],
-  ['À voix haute', S => { ENV.void(S, DK); names(S, { w: 9, x: K.P(3.2, 2.72), y: -1.1 }); return V([0, 1.55, 1.9], [0, 1.55, 1.6], [0, 1.5, 0], 36); }, 1.8],
+  ['À voix haute', S => { ENV.void(S, DK); names(S, { w: 9, x: K.P(3.2, 2.98), y: -1.1 }); return V([0, 1.55, 1.9], [0, 1.55, 1.6], [0, 1.5, 0], 36); }, 1.8],
   ['Maro. Un', S => { ENV.dehors(S, { fog: 0.16 }); N(S, { h: 1.7, expr: 'open', res: 4 }); cri(S, 0, 1.13, { R: 2.6 }); hit(0.04, GO, 0.5, 0.03, false); return faceIn(1.7, 1.6); }],
   ["Un Creux s'arrête", S => { ENV.dehors(S, { fog: 0.18 }); crowd(S, { rows: 2, per: 5, z: -2.2, tint: '#5A6C6A', gap: 0.5 }).forEach(m => move(m, [0, 0, 0.8], 0, 1.4, false)); creux(S, { z: -0.2, h: 2.6, sway: 0 }); hit(0.3, W2, 0.5, 0.04); return V([0, 1.5, 4.4], [0, 1.6, 3.5], [0, 1.6, 0]); }, 1.1],
   ['Elle répète', S => { ENV.dehors(S, { fog: 0.16 }); N(S, { h: 1.65, expr: 'shock', pose: 'fists', res: 4 }); cri(S, 0, 1.1, { R: 4 }); lines(0.8, GO); txt(S, 'MARO !', { ...goldT, y: 1.98, w: 2.0, fs: 240, z: -0.2 }); hit(0.45, GO, 0.7, 0.06); return near(1.75, 1.3); }],
